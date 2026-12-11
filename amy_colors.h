@@ -59,10 +59,11 @@ struct amy_xyz {
 		R = clamp(R,0.0,1.0);
 		G = clamp(G,0.0,1.0);
 		B = clamp(B,0.0,1.0);
-		
-		return sven::rgb(static_cast<unsigned char>(R*255),
-                                 static_cast<unsigned char>(G*255),
-                                 static_cast<unsigned char>(B*255));
+
+		// round instead of truncate (truncating initially made everything about a level darker)
+		return sven::rgb(static_cast<unsigned char>(R*255 + 0.5f),
+                                 static_cast<unsigned char>(G*255 + 0.5f),
+                                 static_cast<unsigned char>(B*255 + 0.5f));
 	}
 };
 
