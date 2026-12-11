@@ -119,7 +119,7 @@ void GrayImage::r_solve(const float *d, int r) {
 				if(xx<0 || xx>=w) continue;
 				for(yy=y-r;yy<=y+r;yy++) 		{
 					if (yy>=h || yy<0) continue;
-					if (xx>==x && yy==y) continue;	// neighbors only
+					if (xx==x && yy==y) continue;	// neighbors only
 					sum+=data[xx+yy*w];
 					count++;
 				}

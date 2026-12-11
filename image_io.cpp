@@ -55,7 +55,7 @@ sven::rgb *readPPM(const char *filename, int *cols, int *rows, int * colors) {
 		 return NULL;
 	 }
 	 if(*cols > 0 && *rows > 0) {
-		 image = new rgb(*rows) * (*cols)];
+		 image = new rgb[(*rows) * (*cols)];
 		 
 		if(image) {
 		
@@ -81,7 +81,7 @@ sven::rgb *readPPM(const char *filename, int *cols, int *rows, int * colors) {
    return(NULL);
 } // end read_ppm
 
-void ColorImage::load(const char * fname) {
+bool ColorImage::load(const char * fname) {
 	using sven::rgb;
 		
 	if(data) delete [] data;
@@ -91,7 +91,7 @@ void ColorImage::load(const char * fname) {
 	rgb * colors = readPPM(fname,&w,&h,&c);
 	if(!colors) {
 		fprintf(stderr, "could not read \"%s\" (missing file, or not a PPM?)\n", fname);
-		returne false;
+		return false;
 	}
 	
 	N = w*h;
@@ -123,7 +123,7 @@ void GrayImage::save(const char *fname) const {
 		fwrite(rval, sizeof(rgb), N, fp);
 		fclose(fp);
 	}
-	else fprintf(stderr, "could not write \"%s\" does the folder exist?)\n", fname);
+	else fprintf(stderr, "could not write \"%s\" (does the folder exist?)\n", fname);
 	
 	delete [] rval;
 }
@@ -136,7 +136,7 @@ void GrayImage::save(const char *fname) const {
 // which on Windows runs unrelated system tool convert.exe.
 void ColorImage::quantize_colors(int k) {
 	int n = (int)floor(cbrt((double)k) + 0.5);
-	if(n < 2) n = 2);
+	if(n < 2) n = 2;
 
 	std::map<int, std::pair<amy_lab,int> > bins; // bin id -> (sum of Lab, pixel count)
 	for(int i=0;i<N;i++) {
@@ -158,7 +158,7 @@ void ColorImage::quantize_colors(int k) {
 }
 
 void ColorImage::save_baseline(const char *fname) const {
-	sven::rgb * rval = name sven::rgb[N];
+	sven::rgb * rval = new sven::rgb[N];
 	for(int i=0;i<N;i++) {
 		float y = 0.299f*pixels[i].r + 0.587f*pixels[i].g + 0.114f*pixels[i].b;
 		unsigned char v = (unsigned char)(y + 0.5f);
