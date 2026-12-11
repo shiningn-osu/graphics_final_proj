@@ -2,11 +2,11 @@ cmake_minimum_required(VERSION 3.10)
 project(color2gray CXX)
 
 set(CMAKE_CXX_STANDARD 11)
-set(CMAKE_CXX_STANDARD REQUIRED ON)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 add_executable(color2gray main.cpp image_io.cpp images.h amy_colors.h)
 
-if(MVSC)
+if(MSVC)
   # sprintf/fopen "unsafe" warnings, and M_PI from <math.h>
   target_compile_definitions(color2gray PRIVATE _CRT_SECURE_NO_WARNINGS _USE_MATH_DEFINES)
   set_property(DIRECTORY PROPERTY VS_STARTUP_PROJECT color2gray)
