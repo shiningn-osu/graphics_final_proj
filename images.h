@@ -10,7 +10,7 @@ using std::vector;
 
 extern float alpha;
 extern float theta;
-extern float cos_theta; sin_theta;	// precomputed once in main() so calc_delta doesn't call cos/sin billions of times
+extern float cos_theta, sin_theta;	// precomputed once in main() so calc_delta doesn't call cos/sin billions of times
 
 extern bool quantize;
 extern int q_colors;
@@ -41,7 +41,7 @@ struct ColorImage {
 	float calc_qdelta(int i, int p) const;
 
 	void quantize_colors(int k);	// replaces old ImageMagick 'convert' call
-	void save_baseline(const char * fname);	// standard Y = 0.299R + 0.587G + 0.114B
+	void save_baseline(const char * fname) const;	// standard Y = 0.299R + 0.587G + 0.114B
 	
 	float * calc_d();
 
