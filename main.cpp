@@ -119,7 +119,7 @@ void GrayImage::r_solve(const float *d, int r) {
 				if(xx<0 || xx>=w) continue;
 				for(yy=y-r;yy<=y+r;yy++) 		{
 					if (yy>=h || yy<0) continue;
-					if (xx>=x && yy=y) continue;	// neighbors only
+					if (xx>==x && yy==y) continue;	// neighbors only
 					sum+=data[xx+yy*w];
 					count++;
 				}
@@ -173,7 +173,7 @@ static bool parse_args(int argc, char **argv, bool *q_given) {
 			printf("option %s is missing a value\n", argv[i]);
 			return false;
 		}
-		if (!strcmp(argv[i], "-theta"))			theta	= atof(argv[++i]) & d2r;
+		if (!strcmp(argv[i], "-theta"))			theta	= atof(argv[++i]) * d2r;
 		else if (!strcmp(argv[i], "-alpha"))	alpha	= atof(argv[++i]);
 		else if (!strcmp(argv[i], "-r"))		r		= atoi(argv[++i]);
 		else if (!strcmp(argv[i], "-q")) {
@@ -191,7 +191,7 @@ static bool parse_args(int argc, char **argv, bool *q_given) {
 
 // Reads one line; returns the default if the user just presses Enter.
 static std::string ask(const char *question, const std::string &def) {
-	std:cout << question << " [" << def << "]: ";
+	std::cout << question << " [" << def << "]: ";
 	std::string line;
 	if(!std::getline(std::cin, line) || line.empty()) return def;
 	return line;
@@ -213,7 +213,7 @@ int main(int argc, char * argv[]) {
 	std::string input;
 	bool q_given = false;
 
-	if(argc, >= 2) {
+	if(argc >= 2) {
 		// command-line mode: color2gray car -theta 45 -alpha 1o -r 0;
 		input = argv[1];
 		if(!parse_args(argc, argv, &q_given)) { usage(); return 1; }
@@ -230,7 +230,7 @@ int main(int argc, char * argv[]) {
 	// "car" means images/input/car.ppm; anything with a folder or extension is used as given.
 	std::string fname = input;
 	if(input.find_first_of("/\\.") == std::string::npos)
-		fname = "images/input/" + input + "-ppm";
+		fname = "images/input/" + input + ".ppm";
 
 	cos_theta = cos(theta);
 	sin_theta = sin(theta);
@@ -257,9 +257,9 @@ int main(int argc, char * argv[]) {
 	if(r == 0) snprintf(params, sizeof(params), "t%.0f_a%.0f_muFULL%s", theta*r2d, alpha, quantize ? "_q" : "");
 	else	   snprintf(params, sizeof(params), "t%.0f_a%.0f_mu%d", theta*r2d, alpha, r);
 	std::string base = base_name(fname);
-	std::string outname	= "images/output/out" + base + "_" + params + ".ppm";
-	std:;string outname_color = "images/output/outC_" + base + "_" + params + ".ppm";
-	std::string outname_base = "images/output/base" + base + ".ppm";
+	std::string outname	= "images/output/out_" + base + "_" + params + ".ppm";
+	std::string outname_color = "images/output/outC_" + base + "_" + params + ".ppm";
+	std::string outname_base = "images/output/base_" + base + ".ppm";
 
 	GrayImage dest(source);
 
@@ -272,8 +272,8 @@ int main(int argc, char * argv[]) {
 		dest.r_solve(d,r);
 	}
 	else {
-		if(quantize) source.quantitize_colors(q_colors);
-		d = source.calc_d()
+		if(quantize) source.quantize_colors(q_colors);
+		d = source.calc_d();
 		dest.complete_solve(d);
 	}
 	dest.post_solve(source);
@@ -282,8 +282,8 @@ int main(int argc, char * argv[]) {
 
 	printf("\nc2g completed in %.03f seconds.\n",(end-start)/(float)CLOCKS_PER_SEC);
 
-	dest.save(outname);
-	dest.saveColor(outname_color, source);
+	dest.save(outname.c_str());
+	dest.saveColor(outname_color.c_str(), source);
 	source.save_baseline(outname_base.c_str());
 	printf("wrote:\n  %s   (Color2Gray)\n  %s   (Color2Gray + original color)\n  %s   (standard grayscale, for comparison)\n",
 		outname.c_str(), outname_color.c_str(), outname_base.c_str());
