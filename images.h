@@ -10,6 +10,7 @@ using std::vector;
 
 extern float alpha;
 extern float theta;
+extern float cos_theta; sin_theta;	// precomputed once in main() so calc_delta doesn't call cos/sin billions of times
 
 extern bool quantize;
 extern int q_colors;
@@ -24,6 +25,7 @@ inline float sq(float s) { return s*s; }
 struct ColorImage {
 
 	amy_lab * data;
+	vector<sven::rgb> pixels;	// original RGB pixels, kept for quantitization and baseline image
 	
 	typedef std::pair<amy_lab,int> amy_lab_int;
 	vector<amy_lab_int> qdata;
@@ -38,13 +40,14 @@ struct ColorImage {
 	float calc_delta(int i, int j) const;
 	float calc_qdelta(int i, int p) const;
 
-	void load_quant_data(const char *fname);
+	void quantize_colors(int k);	// replaces old ImageMagick 'convert' call
+	void save_baseline(const char * fname);	// standard Y = 0.299R + 0.587G + 0.114B
 	
 	float * calc_d();
 
 	float * r_calc_d(int r);
 	
-	void load(const char * fname);
+	bool load(const char * fname);
 };
 
 struct GrayImage {
@@ -57,6 +60,8 @@ struct GrayImage {
 	//luminance channel of s.
 	void post_solve(const ColorImage &s);
 
+	GrayImage(const GrayImage &) = delete;			// owns a raw array, so no copies
+	GrayImage &operator=(const GrayImage &) = delete;
 	GrayImage( ColorImage &s) : data(new float[s.N]), w(s.w), h(s.h), N(s.N) {
 		for(i=0;i<N;i++) 
 			data[i]=(s.data)[i].l;
