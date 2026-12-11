@@ -1,9 +1,11 @@
+import os
 from PIL import Image
 
 valid_yes = {"yes", "Yes", "True", "true", "y", "Y", "t", "T", "1"}
 #valid_no = {"no", "No", "False", "false", "n", "N", "f", "F", "0", "2"}
 
-dir = __file__ + "/../"
+# The folder this script is in (the old __file__ + "/../" only worked on Windows)
+dir = os.path.dirname(os.path.abspath(__file__))
 
 def main():
 
